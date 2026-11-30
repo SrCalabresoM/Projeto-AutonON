@@ -88,7 +88,7 @@ export function AuthContextProvider({ children }) {
     
 
     return (
-        <AuthContext.Provider value={{ user, perfil, setUser }}>
+        <AuthContext.Provider value={{ user, perfil, setUser, setPerfil }}>
             {children}
         </AuthContext.Provider>
     );
