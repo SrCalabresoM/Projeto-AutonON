@@ -209,6 +209,7 @@ export default function Home() {
 
                 const foto = profissional.paginas?.foto || "https://placehold.co/600x400?text=Sem+Foto";
                 const name = profissional.paginas?.name || "";
+                if (!profissional.paginas) return;
 
                 return (
                   <div
