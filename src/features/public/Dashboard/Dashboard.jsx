@@ -8,6 +8,9 @@ import Tema from "./Temas";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../shared/useAuth";
 import AgendaConfig from "./AgendaConfig";
+import { Toaster, toast } from 'sonner';
+import { Link } from "react-router-dom";
+import { ExternalLink } from 'lucide-react';
 
 function Dashboard() {
 
@@ -39,6 +42,9 @@ function Dashboard() {
     const [pagina, setPagina] = useState(null)
     const [num, setNum] = useState(null)
     const [confirm, setConfirm] = useState(false);
+    const [username, setUsername] = useState(null)
+   
+
 
     useEffect(() => {
         if (!user) return;
@@ -46,7 +52,7 @@ function Dashboard() {
         async function buscarIdProfissional() {
             const { data, error } = await supabase
             .from("profissionais")
-            .select("id, paginas(*)")
+            .select("id, username, paginas(*)")
             .eq("user_id", user.id)
             .maybeSingle();
 
@@ -58,6 +64,7 @@ function Dashboard() {
 
             setProfissionalId(data.id);
             setPagina(data.paginas);
+            setUsername(data.username);
             
             return data;
         }
@@ -115,7 +122,13 @@ function Dashboard() {
   );
     return (
     <div className="min-h-screen bg-gray-50">
-        
+            <Toaster position="bottom-center" richColors /> 
+
+            {pagina &&  (<>
+                <span className="inline-flex items-center justify-end gap-1.5 mb-6 text-sm font-medium text-gray-600 ml-auto">Acesso ao site</span><Link to={`/a/${username}`} className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800 hover:underline transition-colors ml-1.5 mb-6 text-sm"> aqui <ExternalLink className="w-3.5 h-3.5" /></Link></>
+            )}
+
+            
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 lg:px-10 py-8">
         <div className="flex flex-wrap gap-2 mb-8">
             <button onClick={() => {setEtapa(1)}} className={etapa == 1 ? 'rounded-full px-5 py-2 text-sm font-medium bg-blue-600 text-black shadow-sm transition-colors' : 'rounded-full px-5 py-2 text-sm font-medium text-black hover:bg-gray-200 transition-colors'}>
@@ -286,7 +299,7 @@ function Dashboard() {
             },
             { onConflict: 'id' }
           )
-
+          toast.success("Site salvo!")
 
     }
     async function uploadImagem(arquivo, tipo) {

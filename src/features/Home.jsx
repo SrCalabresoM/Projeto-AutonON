@@ -56,6 +56,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [quant, setQuant] = useState(8);
   const location = useLocation();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (location.state?.destin === "servicos") {
@@ -75,7 +76,7 @@ export default function Home() {
           id,
           nome,
           username,
-          paginas!profissional_id (
+          paginas!profissional_id!inner (
             id,
             foto,
             servicos,
@@ -86,6 +87,7 @@ export default function Home() {
 
       if (error) {
         console.log(error);
+        setLoading(false);
         return;
       }
         const profissionaisMedidos = await Promise.all(
@@ -113,7 +115,8 @@ export default function Home() {
        )
       
        setProfissionais(profissionaisMedidos);
-      
+      setLoading(false);
+
     }
 
     carregarProfissionais();
@@ -253,13 +256,13 @@ export default function Home() {
 
             </div>
 
-            {profissionaisFilter.length == 0 && (
-              <p className="text-center text-slate-500 mt-10">
-                Nenhum profissional encontrado.
-              </p>
-            )}
+            {loading ? (
+                <p className="text-center text-slate-500 mt-10">Carregando profissionais...</p>
+            ) : profissionaisFilter.length == 0 ? (
+                <p className="text-center text-slate-500 mt-10">Nenhum profissional encontrado.</p>
+            ) : null}
 
-            {quant < profissionaisFilter.length && (
+            {!loading && quant < profissionaisFilter.length && (
               <div className="flex flex-col items-center gap-2 cursor-pointer group" onClick={() => setQuant(quant + 6)}>
                 <span className="text-xs font-semibold text-slate-500 group-hover:text-[#2563eb] transition-colors">Ver mais profissionais</span>
                 <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm group-hover:border-[#2563eb] group-hover:bg-[#2563eb]/5 transition-all animate-bounce">

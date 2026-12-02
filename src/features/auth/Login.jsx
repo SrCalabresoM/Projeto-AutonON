@@ -44,11 +44,12 @@ function Login() {
 
     try {
       await enviar()
+      toast.success("Login realizado com sucesso");
     } catch (erro) {
       toast.error(erro.message);
     } finally {
       setLoading(false);
-      toast.success("Login realizado com sucesso");s
+     
     }
   }
   
